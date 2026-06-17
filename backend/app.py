@@ -17,11 +17,16 @@ def get_students():
     Route to fetch all students from the database
     return: Array of student objects
     """
+<<<<<<< HEAD
+    students = db.get_all_students()
+    return jsonify(students), 200
+=======
     # TODO: replace with your implementation. This is a mock response
     return jsonify([
         {'course': 'COMP1531', 'id': 1, 'mark': 85, 'name': 'Alice Zhang'},
         {'course': 'COMP1531', 'id': 2, 'mark': 72, 'name': 'Bob Smith'}
     ]), 200
+>>>>>>> eric/stats-feature
 
 
 @app.route("/students", methods=["POST"])
@@ -34,10 +39,17 @@ def create_student():
     return: The created student if successful
     """
 
+<<<<<<< HEAD
+    student_data = request.json
+
+    student = db.insert_student(student_data["name"], student_data["course"], student_data["mark"] if "mark" in student_data else 0)
+    return jsonify(student), 200
+=======
     # Getting the request body - replace with your implementation
     student_data = request.json
 
     pass
+>>>>>>> eric/stats-feature
 
 
 @app.route("/students/<int:student_id>", methods=["PUT"])
@@ -49,7 +61,17 @@ def update_student(student_id):
     param mark: The mark the student received (from request body)
     return: The updated student if successful
     """
+<<<<<<< HEAD
+    student_data = request.json
+
+    student = db.update_student(student_id, student_data["name"], student_data["course"], student_data["mark"])
+    if not student:
+        return jsonify({"error": "Student not found"}), 404
+    return jsonify(student), 200
+    
+=======
     pass  # replace with your implementation
+>>>>>>> eric/stats-feature
 
 
 @app.route("/students/<int:student_id>", methods=["DELETE"])
@@ -58,8 +80,15 @@ def delete_student(student_id):
     Route to delete student by id
     return: The deleted student
     """
+<<<<<<< HEAD
+    student = db.delete_student(student_id)
+    if not student:
+        return jsonify({"error": "Student not found"}), 404
+    return jsonify(student), 200
+=======
     pass  # replace with your implementation
 
+>>>>>>> eric/stats-feature
 
 @app.route("/stats")
 def get_stats():
@@ -67,7 +96,23 @@ def get_stats():
     Route to show the stats of all student marks 
     return: An object with the stats (count, average, min, max)
     """
+<<<<<<< HEAD
+    students = db.get_all_students()
+    if not students:
+        return jsonify({"error": "No students found"}), 404
+
+    marks = [student['mark'] for student in students]
+    stats = {
+        "count": len(marks),
+        "average": sum(marks) / len(marks),
+        "min": min(marks),
+        "max": max(marks)
+    }
+
+    return jsonify(stats), 200
+=======
     pass  # replace with your implementation
+>>>>>>> eric/stats-feature
 
 
 @app.route("/")
